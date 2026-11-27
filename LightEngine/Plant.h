@@ -21,7 +21,8 @@ public:
 
 	virtual void ActionDead();
 
-	void SetLife(int life);
+	void IsAreaEmptyShoot(int tagEmpty, int tagNoEmpty);
+	void IsAreaEmptyBoost(int tagEmpty, int tagNoEmpty);
 
 };
 

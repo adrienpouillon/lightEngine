@@ -15,7 +15,7 @@ void Saw::OnCollision(Entity* other)
 		if(Alive* otherAlive = Garden::GetTypeConvert<Alive*>(other))
 		{
 			otherAlive->LifeLessLess();
-			Alive::LifeLessLess();
+			LifeLessLess();
 		}
 	}
 }
@@ -45,31 +45,7 @@ void Saw::IaAction()
 
 		if (entityFar)
 		{
-			/*il y a un enemie proche sur notre ligne*/
-			//if (entityFarUp)
-			//{
-				/*il y a un enemie proche sur notre ligne et sur la ligne du dessus*/
-				//if (entityFarDown)
-				//{
-					/*il y a un enemie proche sur notre ligne et sur la ligne du dessus et la ligne du dessous*/
-				//}
-				//else
-				//{
-					/*il y a un enemie proche sur notre ligne et sur la ligne du dessus*/
-				//}
-			//}
-			//else
-			//{
-				/*il y a un enemie proche sur notre ligne*/
-				//if (entityFarDown)
-				//{
-					/*il y a un enemie proche sur notre ligne et la ligne du dessous*/
-				//}
-				//else
-				//{
-					/*il y a un enemie proche sur notre ligne*/
-				//}
-			//}
+			//attendre
 		}
 		else
 		{
@@ -83,7 +59,7 @@ void Saw::IaAction()
 					sf::Vector2f pos = GetPosition();
 					if (Garden::GenerateRandomNumber(0, 1) == 0){pos.y += HEIGHTLINE;}
 					else{pos.y -= HEIGHTLINE;}
-					GoToPosition(pos.x, pos.y - HEIGHTLINE);
+					GoToPosition(pos.x, pos.y);
 				}
 				else
 				{
@@ -318,11 +294,6 @@ void Saw::ActionDead()
 	garden->IncreasePlantEated();
 	garden->IncreaseZombieCoin(5000);
 	Entity::Destroy();
-}
-
-void Saw::SetLife(int life)
-{
-	Alive::SetLife(life);
 }
 
 void Saw::GoToPosition(int x, int line)

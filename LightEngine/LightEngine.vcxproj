@@ -31,6 +31,8 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Mouse.cpp" />
     <ClCompile Include="Mower.cpp" />
+    <ClCompile Include="Mushroom.cpp" />
+    <ClCompile Include="MushroomSun.cpp" />
     <ClCompile Include="Peat.cpp" />
     <ClCompile Include="Plant.cpp" />
     <ClCompile Include="SampleScene.cpp" />
@@ -59,6 +61,8 @@
     <ClInclude Include="Garden.h" />
     <ClInclude Include="Mouse.h" />
     <ClInclude Include="Mower.h" />
+    <ClInclude Include="Mushroom.h" />
+    <ClInclude Include="MushroomSun.h" />
     <ClInclude Include="Peat.h" />
     <ClInclude Include="Plant.h" />
     <ClInclude Include="SampleScene.h" />

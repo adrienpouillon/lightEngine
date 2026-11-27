@@ -70,8 +70,3 @@ void Zombie::OutGarden()
 		SetPosition(COLLUMZOMBIE, pos.y);
 	}
 }
-
-void Zombie::SetLife(int life)
-{
-	Alive::SetLife(life);
-}

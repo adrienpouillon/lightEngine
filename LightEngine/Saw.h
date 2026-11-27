@@ -18,8 +18,6 @@ public:
 
 	void ActionDead();
 
-	void SetLife(int life);
-
 	void GoToPosition(int x, int line);
 
 	void GoToPosition(sf::Vector2f xLine);

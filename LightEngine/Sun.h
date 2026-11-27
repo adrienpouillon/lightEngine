@@ -23,7 +23,7 @@ public:
 
 	void SetFallSun();
 
-	int GetCoefSun()
+	int GetCoefSun();
 	
 };
 

@@ -17,14 +17,14 @@ void Shot::OnCollision(Entity* other)
 		{
 			if (other->GetTag() <= TYPEZOMBIE)
 			{
-				Alive::LifeLessLess();
+				LifeLessLess();
 			}
 		}
 		else if(myTag <= TYPEZOMBIE)
 		{
 			if (other->GetTag() >= TYPEPLANT)
 			{
-				Alive::LifeLessLess();
+				LifeLessLess();
 			}
 		}
 	}
@@ -71,11 +71,6 @@ void Shot::InsertInLine()
 void Shot::ActionDead()
 {
 	Destroy();
-}
-
-void Shot::SetLife(int life)
-{
-	Alive::SetLife(life);
 }
 
 void Shot::SetTag(int type)

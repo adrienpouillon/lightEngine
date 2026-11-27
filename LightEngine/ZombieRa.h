@@ -14,8 +14,6 @@ public:
 
 	virtual void OnUpdate();
 
-	void AttactSun();
-
 	virtual void ActionDead();
 
 };

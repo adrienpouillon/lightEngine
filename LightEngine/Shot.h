@@ -19,8 +19,6 @@ public:
 
 	virtual void ActionDead();
 
-	void SetLife(int life);
-
 	virtual void SetTag(int type);
 
 	void SetDirectionShot(sf::Vector2f pos);

@@ -17,7 +17,7 @@ void CristalLight::OnCollision(Entity* other)
 	int tag = other->GetTag();
 	if (tag <= TYPEZOMBIE)
 	{
-		Alive::LifeLessLess();
+		LifeLessLess();
 	}
 	else if (tag == TYPESUN)
 	{
@@ -339,10 +339,16 @@ void CristalLight::OnShoot(int tag)
 	}
 }
 
-void CristalLight::IncreaseCoin(int coin)
+void CristalLight::SetCoin(int coin)
 {
 	mCoin = coin;
 }
+
+void CristalLight::IncreaseCoin(int coin)
+{
+	mCoin += coin;
+}
+
 
 int CristalLight::GetCoin()
 {

@@ -16,11 +16,7 @@ public:
 
 	virtual void IaAction();
 
-	void IsAreaEmptyAction(int tagEmpty, int tagNoEmpty);
-
 	void OnBoost(int tag);
-
-	sf::Vector2f MoreLessWithRadius();
 
 };
 

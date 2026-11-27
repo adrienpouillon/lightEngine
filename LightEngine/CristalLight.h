@@ -27,6 +27,8 @@ public:
 
 	virtual void OnShoot(int tag);
 
+	void SetCoin(int coin);
+
 	void IncreaseCoin(int coin);
 
 	int GetCoin();

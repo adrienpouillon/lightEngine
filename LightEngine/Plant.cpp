@@ -40,7 +40,32 @@ void Plant::ActionDead()
 	Entity::Destroy();
 }
 
-void Plant::SetLife(int life)
+void Plant::IsAreaEmptyShoot(int tagEmpty, int tagNoEmpty)
 {
-	Alive::SetLife(life);
+	if (!EUtils::IsAreaEmpty(this, GetRadius() * 5))
+	{
+		if (GetCanShoot()) {/*on peut booster*/Shoot(tagNoEmpty); }
+		else if (GetCanReload()) {/*on peut recharger*/Reload(); }
+	}
+	else
+	{
+		if (GetCanShoot()) {/*on peut booster*/Shoot(tagEmpty); }
+		else if (GetCanReload()) {/*on peut recharger*/Reload(); }
+	}
 }
+
+void Plant::IsAreaEmptyBoost(int tagEmpty, int tagNoEmpty)
+{
+	if (!EUtils::IsAreaEmpty(this, GetRadius() * 5))
+	{
+		if (GetCanBoost()) {/*on peut booster*/Boost(tagNoEmpty); }
+		else if (GetCanReload()) {/*on peut recharger*/Reload(); }
+	}
+	else
+	{
+		if (GetCanBoost()) {/*on peut booster*/Boost(tagEmpty); }
+		else if (GetCanReload()) {/*on peut recharger*/Reload(); }
+	}
+}
+
+

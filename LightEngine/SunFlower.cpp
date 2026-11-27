@@ -55,7 +55,7 @@ void SunFlower::IaAction()
 			else
 			{
 				/*il y a pas de plante au dessus*/
-				IsAreaEmptyAction(TAGACTION3, TAGACTION4);
+				IsAreaEmptyBoost(TAGACTION3, TAGACTION4);
 			}
 		}
 		else
@@ -64,29 +64,15 @@ void SunFlower::IaAction()
 			if (noPlantUp && noPlantDown)
 			{
 				/*il y a pas de plante au dessus et en desssous*/
-				if (garden->GetPlantCoin() < 300){IsAreaEmptyAction(TAGACTION2, TAGACTION4);}
-				else{IsAreaEmptyAction(TAGACTION3, TAGACTION4);}
+				if (garden->GetPlantCoin() < 300){IsAreaEmptyBoost(TAGACTION2, TAGACTION4);}
+				else{IsAreaEmptyBoost(TAGACTION3, TAGACTION4);}
 			}
 			else
 			{
 				/*il y a une plante au dessous et en desssous*/
-				IsAreaEmptyAction(TAGACTION1, TAGACTION2);
+				IsAreaEmptyBoost(TAGACTION1, TAGACTION2);
 			}
 		}
-	}
-}
-
-void SunFlower::IsAreaEmptyAction(int tagEmpty, int tagNoEmpty)
-{
-	if (!EUtils::IsAreaEmpty(this, GetRadius() * 5))
-	{
-		if (GetCanBoost()) {/*on peut booster*/Boost(tagNoEmpty); }
-		else if (GetCanReload()) {/*on peut recharger*/Reload(); }
-	}
-	else
-	{
-		if (GetCanBoost()) {/*on peut booster*/Boost(tagEmpty); }
-		else if (GetCanReload()) {/*on peut recharger*/Reload(); }
 	}
 }
 
@@ -99,7 +85,7 @@ void SunFlower::OnBoost(int tag)
 	{
 		//creer un sun
 		sf::Vector2f pos = GetPosition();
-		sf::Vector2f ran = MoreLessWithRadius();
+		sf::Vector2f ran = garden->SunMoreLessWithRadius(GetRadius());
 		garden->InstanceSun(sf::Vector2f(pos.x, pos.y), sf::Vector2f(pos.x + ran.x, pos.y + ran.y));
 		break;
 	}
@@ -107,7 +93,7 @@ void SunFlower::OnBoost(int tag)
 	{
 		//creer un double sun
 		sf::Vector2f pos = GetPosition();
-		sf::Vector2f ran = MoreLessWithRadius();
+		sf::Vector2f ran = garden->SunMoreLessWithRadius(GetRadius());
 		garden->InstanceSunDouble(sf::Vector2f(pos.x, pos.y), sf::Vector2f(pos.x + ran.x, pos.y + ran.y));
 		AmmoLessLess();
 		break;
@@ -117,9 +103,9 @@ void SunFlower::OnBoost(int tag)
 		//creer deux sun
 		sf::Vector2f pos = GetPosition();
 		sf::Vector2f ran;
-		ran = MoreLessWithRadius();
+		ran = garden->SunMoreLessWithRadius(GetRadius());
 		garden->InstanceSun(sf::Vector2f(pos.x, pos.y), sf::Vector2f(pos.x + ran.x, pos.y + ran.y));
-		ran = MoreLessWithRadius();
+		ran = garden->SunMoreLessWithRadius(GetRadius());
 		garden->InstanceSun(sf::Vector2f(pos.x, pos.y), sf::Vector2f(pos.x + ran.x, pos.y + ran.y));
 		break;
 	}
@@ -128,10 +114,10 @@ void SunFlower::OnBoost(int tag)
 		//creer deux double sun
 		sf::Vector2f pos = GetPosition();
 		sf::Vector2f ran;
-		ran = MoreLessWithRadius();
+		ran = garden->SunMoreLessWithRadius(GetRadius());
 		garden->InstanceSunDouble(sf::Vector2f(pos.x, pos.y), sf::Vector2f(pos.x + ran.x, pos.y + ran.y));
 		AmmoLessLess();
-		ran = MoreLessWithRadius();
+		ran = garden->SunMoreLessWithRadius(GetRadius());
 		garden->InstanceSunDouble(sf::Vector2f(pos.x, pos.y), sf::Vector2f(pos.x + ran.x, pos.y + ran.y));
 		AmmoLessLess();
 		break;
@@ -191,10 +177,4 @@ void SunFlower::OnBoost(int tag)
 		break;
 	}
 	}
-}
-
-sf::Vector2f SunFlower::MoreLessWithRadius()
-{
-	float radius = GetRadius() * 2;
-	return Garden::MoreLess(sf::Vector2f (-radius, -radius), sf::Vector2f(radius, radius));
 }

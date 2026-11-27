@@ -13,7 +13,7 @@ void Peat::OnCollision(Entity* other)
 {
 	if (other->GetTag() <= TYPEZOMBIE)
 	{
-		Alive::LifeLessLess();
+		LifeLessLess();
 	}
 	SetIsCollide(true);
 }
@@ -25,6 +25,7 @@ void Peat::OnUpdate()
 
 void Peat::IaAction()
 {
+	
 	if (GetCanShoot() || GetCanReload())
 	{
 		bool noPlantUp = EUtils::IsEmptyEntityInLineUp<Plant>(this);
@@ -67,8 +68,7 @@ void Peat::IaAction()
 							else
 							{
 								/*il y a un enemie proche sur notre ligne mais pas de plante au dessus et au dessous*/
-								if (GetCanShoot()) 
-								{/*on peut tirer*/Shoot(TAGACTION2); }
+								if (GetCanShoot()) {/*on peut tirer*/Shoot(TAGACTION2); }
 								else if (GetCanReload()) {/*si peut super charger*/Reload(); }
 							}
 						}

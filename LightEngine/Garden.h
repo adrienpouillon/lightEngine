@@ -60,6 +60,9 @@
 #define COSTPLANTMOWER (300 - 1)
 #define COSTPLANTSAW (250 - 1)
 #define COSTPLANTCRISTALLIGHT (100 - 1)
+#define COSTPLANTAIMANT (150 - 1)
+#define COSTPLANTMUSHROOM (50 - 1)
+#define COSTPLANTMUSHROOMSUN (100 - 1)
 
 #define COSTPLANTMINI 100
 
@@ -118,21 +121,6 @@ protected:
 public:
 	void OnInitialize();
 
-	void CreatShot(float radius, sf::Color color, sf::Vector2f pos, bool rigidBody, int life, int type, float verticalDirection);
-	void CreatSun(float radius, sf::Color color, sf::Vector2f pos, bool rigidBody, int type);
-	void CreatSun(float radius, sf::Color color, sf::Vector2f pos, bool rigidBody, int type, sf::Vector2f nextPos, float speed);
-	void CreatZombie(float radius, sf::Vector2f pos, bool rigidBody, int life, float speed);
-	void CreatZombieCone(float radius, sf::Vector2f pos, bool rigidBody, int life, float speed);
-	void CreatZombieSport(float radius, sf::Vector2f pos, bool rigidBody, int life, float speed);
-	void CreatZombieRa(float radius, sf::Vector2f pos, bool rigidBody, int life, float speed);
-	void CreatZombieShot(float radius, sf::Vector2f pos, bool rigidBody, int life, float speed);
-	void CreatPeat(float radius, sf::Vector2f pos, bool rigidBody, int life);
-	void CreatTorch(float radius, sf::Vector2f pos, bool rigidBody, int life);
-	void CreatSunFlower(float radius, sf::Vector2f pos, bool rigidBody, int life);
-	void CreatMower(float radius, sf::Vector2f pos, bool rigidBody);
-	void CreatSaw(float radius, sf::Vector2f pos, bool rigidBody, int life);
-	void CreatCristalLight(float radius, sf::Vector2f pos, bool rigidBody, int life);
-
 	void OnEvent(const sf::Event& event);
 	void OnEventMouse(const sf::Event& event);
 	void OnEventKeyboard(const sf::Event& event);
@@ -144,6 +132,9 @@ public:
 	void DrawZombie();
 
 	void FallSun(int probability);
+	void AttactSun(sf::Vector2f posTo);
+	void AttactSunAll(sf::Vector2f posTo);
+	sf::Vector2f SunMoreLessWithRadius(float radius);
 
 	bool TrySetSelectedEntity(Entity* pEntity, int x, int y);
 	bool TryToErase(Entity* pEntity, float x, float y);
@@ -171,6 +162,9 @@ public:
 	bool CreatNewMower(float radius, bool rigidBody, int line);
 	bool CreatNewSaw(float radius, bool rigidBody, int life, int posX);
 	bool CreatNewCristalLight(float radius, bool rigidBody, int life, int line);
+	bool CreatNewAimant(float radius, bool rigidBody, int life, int line);
+	bool CreatNewMushroom(float radius, bool rigidBody, int life, int line);
+	bool CreatNewMushroomSun(float radius, bool rigidBody, int life, int line);
 
 	void IaActionPlantCreat();
 	bool IACreatPeatTorch(int nbPlant, int line);
@@ -180,6 +174,24 @@ public:
 	void IaActionZombie();
 	void CreatZombieInLineWithNbZombie(int nbLine, int firstLine, int betweenLine);
 	void CreatZombieInLineWithNbPlant(int line, float decalX);
+
+	void CreatShot(float radius, sf::Color color, sf::Vector2f pos, bool rigidBody, int life, int type, float verticalDirection);
+	void CreatSun(float radius, sf::Color color, sf::Vector2f pos, bool rigidBody, int type);
+	void CreatSun(float radius, sf::Color color, sf::Vector2f pos, bool rigidBody, int type, sf::Vector2f nextPos, float speed);
+	void CreatZombie(float radius, sf::Vector2f pos, bool rigidBody, int life, float speed);
+	void CreatZombieCone(float radius, sf::Vector2f pos, bool rigidBody, int life, float speed);
+	void CreatZombieSport(float radius, sf::Vector2f pos, bool rigidBody, int life, float speed);
+	void CreatZombieRa(float radius, sf::Vector2f pos, bool rigidBody, int life, float speed);
+	void CreatZombieShot(float radius, sf::Vector2f pos, bool rigidBody, int life, float speed);
+	void CreatPeat(float radius, sf::Vector2f pos, bool rigidBody, int life);
+	void CreatTorch(float radius, sf::Vector2f pos, bool rigidBody, int life);
+	void CreatSunFlower(float radius, sf::Vector2f pos, bool rigidBody, int life);
+	void CreatMower(float radius, sf::Vector2f pos, bool rigidBody);
+	void CreatSaw(float radius, sf::Vector2f pos, bool rigidBody, int life);
+	void CreatCristalLight(float radius, sf::Vector2f pos, bool rigidBody, int life);
+	void CreatAimant(float radius, sf::Vector2f pos, bool rigidBody, int life);
+	void CreatMushroom(float radius, sf::Vector2f pos, bool rigidBody, int life);
+	void CreatMushroomSun(float radius, sf::Vector2f pos, bool rigidBody, int life);
 
 	void SetTimeCreat(float time);
 

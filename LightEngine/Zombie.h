@@ -23,8 +23,6 @@ public:
 
 	void OutGarden();
 
-	void SetLife(int life);
-
 protected:
 
 	virtual ~Zombie() {};

@@ -2,6 +2,7 @@
 #include "Garden.h"
 #include "Zombie.h"
 #include "CristalLight.h"
+#include "Aimant.h"
 
 void Sun::OnInitialize()
 {
@@ -20,6 +21,12 @@ void Sun::OnCollision(Entity* other)
 		if (CristalLight* cristalLight = dynamic_cast<CristalLight*>(other))
 		{
 			cristalLight->IncreaseCoin(GetCoefSun()*10);
+			ActionDead();
+		}
+		else if (Aimant* aimant = dynamic_cast<Aimant*>(other))
+		{
+			Garden* garden = GetScene<Garden>();
+			garden->IncreasePlantCoin(GetCoefSun());
 			ActionDead();
 		}
 	}
@@ -99,7 +106,7 @@ int Sun::GetCoefSun()
 	float coef = (float)GetRadius() / (float)SUNRADIUS;
 	if (coef == 1)
 	{
-		return (int)(3.562f) + 1
+		return (int)(3.562f) + 1;
 	}
 	else
 	{
