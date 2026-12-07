@@ -916,7 +916,7 @@ bool Garden::CreatNewMower(float radius, bool rigidBody, int line)
 	std::vector<Mower*> allMower = MUtils::AllMowerInline(line);
 	for (int i = STARTAREACREATMOWER; i < STARTAREACREATPLANT; i += BETEWEENPLANT)
 	{
-		if ((int)allMower.size() < 0)
+		if ((int)allMower.size() < 1)
 		{
 			CreatMower(radius, sf::Vector2f((float)i, (float)line), rigidBody);
 			return true;
@@ -1580,94 +1580,94 @@ void Garden::CreatSun(float radius, sf::Color color, sf::Vector2f pos, bool rigi
 
 void Garden::CreatZombie(float radius, sf::Vector2f pos, bool rigidBody, int life, float speed)
 {
-	Zombie* zombie = CreateEntity<Zombie>(radius, sf::Color::Red);
+	Zombie* zombie = CreateEntity<Zombie>(radius, ChooseColor(RED));
 	zombie->SetPosition(pos.x, pos.y);
 	zombie->SetRigidBody(rigidBody);
 	zombie->SetLife(life);
 	zombie->Init(0, speed, 0.f, 0.f, 0.f, 0.f, WALKINGUSE, StateManager::State::Walking);
-	zombie->SetAllColor(sf::Color::White, sf::Color::White, sf::Color::White, sf::Color::White, sf::Color::White, sf::Color::Red, sf::Color::Yellow);
+	zombie->SetAllColor(ChooseColor(WHITE), ChooseColor(WHITE), ChooseColor(WHITE), ChooseColor(WHITE), ChooseColor(WHITE), ChooseColor(RED), ChooseColor(YELLOW));
 }
 
 void Garden::CreatZombieCone(float radius, sf::Vector2f pos, bool rigidBody, int life, float speed)
 {
-	Zombie* zombie = CreateEntity<Zombie>(radius, sf::Color::Red);
+	Zombie* zombie = CreateEntity<Zombie>(radius, ChooseColor(MAGENTA));
 	zombie->SetPosition(pos.x, pos.y);
 	zombie->SetRigidBody(rigidBody);
 	zombie->SetLife(life * 5);
 	zombie->Init(0, speed / 2, 0.f, 0.f, 0.f, 0.f, WALKINGUSE, StateManager::State::Walking);
-	zombie->SetAllColor(sf::Color::White, sf::Color::White, sf::Color::White, sf::Color::White, sf::Color::White, sf::Color::Magenta, sf::Color::Yellow);
+	zombie->SetAllColor(ChooseColor(WHITE), ChooseColor(WHITE), ChooseColor(WHITE), ChooseColor(WHITE), ChooseColor(WHITE), ChooseColor(MAGENTA), ChooseColor(YELLOW));
 }
 
 void Garden::CreatZombieSport(float radius, sf::Vector2f pos, bool rigidBody, int life, float speed)
 {
-	Zombie* zombie = CreateEntity<Zombie>(radius, sf::Color::Red);
+	Zombie* zombie = CreateEntity<Zombie>(radius, ChooseColor(WHITE));
 	zombie->SetPosition(pos.x, pos.y);
 	zombie->SetRigidBody(rigidBody);
 	zombie->SetLife(life / 4.f);
 	zombie->Init(0, speed * 4.f, 0.f, 0.f, 0.f, 0.f, WALKINGUSE, StateManager::State::Walking);
-	zombie->SetAllColor(sf::Color::White, sf::Color::White, sf::Color::White, sf::Color::White, sf::Color::White, sf::Color::White, sf::Color::Yellow);
+	zombie->SetAllColor(ChooseColor(WHITE), ChooseColor(WHITE), ChooseColor(WHITE), ChooseColor(WHITE), ChooseColor(WHITE), ChooseColor(WHITE), ChooseColor(YELLOW));
 }
 
 void Garden::CreatZombieRa(float radius, sf::Vector2f pos, bool rigidBody, int life, float speed)
 {
-	ZombieRa* zombieRa = CreateEntity<ZombieRa>(radius, sf::Color::Red);
+	ZombieRa* zombieRa = CreateEntity<ZombieRa>(radius, ChooseColor(BLUE));
 	zombieRa->SetPosition(pos.x, pos.y);
 	zombieRa->SetRigidBody(rigidBody);
 	zombieRa->SetLife(life);
 	zombieRa->Init(0, speed, 0.f, 0.f, 0.f, 0.f, WALKINGUSE, StateManager::State::Walking);
-	zombieRa->SetAllColor(sf::Color::White, sf::Color::White, sf::Color::White, sf::Color::White, sf::Color::White, sf::Color::Blue, sf::Color::Yellow);
+	zombieRa->SetAllColor(ChooseColor(WHITE), ChooseColor(WHITE), ChooseColor(WHITE), ChooseColor(WHITE), ChooseColor(WHITE), ChooseColor(BLUE), ChooseColor(YELLOW));
 }
 
 void Garden::CreatZombieShot(float radius, sf::Vector2f pos, bool rigidBody, int life, float speed)
 {
-	ZombieShot* zombieShot = CreateEntity<ZombieShot>(radius, sf::Color::Red);
+	ZombieShot* zombieShot = CreateEntity<ZombieShot>(radius, ChooseColor(GREEN));
 	zombieShot->SetPosition(pos.x, pos.y);
 	zombieShot->SetRigidBody(rigidBody);
 	zombieShot->SetLife(life);
 	zombieShot->Init(1, speed / 2.f, 2.f, 1.f, 1.f, 1.f, SHOOTINGWALKINGUSE, StateManager::State::Walking);
-	zombieShot->SetAllColor(sf::Color::Green, sf::Color::Green, sf::Color::Red, sf::Color::Yellow, sf::Color::Cyan, sf::Color::Green, sf::Color::Yellow);
+	zombieShot->SetAllColor(ChooseColor(GREEN), ChooseColor(GREEN), ChooseColor(RED), ChooseColor(YELLOW), ChooseColor(CYAN), ChooseColor(GREEN), ChooseColor(YELLOW));
 }
 
 void Garden::CreatPeat(float radius, sf::Vector2f pos, bool rigidBody, int life)
 {
-	Peat* peat = CreateEntity<Peat>(radius, sf::Color::Green);
+	Peat* peat = CreateEntity<Peat>(radius, ChooseColor(DARK_GREEN));
 	peat->SetPosition(pos.x, pos.y);
 	peat->SetRigidBody(rigidBody);
 	peat->SetLife(life * 100);
 	peat->Init(3, 0.f, 3.f, 1.f, 1.f, 0.f, SHOOTINGUSE, StateManager::State::Full);
-	peat->SetAllColor(sf::Color::Green, sf::Color::Green, sf::Color::Red, sf::Color::Yellow, sf::Color::Cyan, sf::Color::White, sf::Color::White);
+	peat->SetAllColor(ChooseColor(DARK_GREEN), ChooseColor(DARK_GREEN), ChooseColor(RED), ChooseColor(YELLOW), ChooseColor(CYAN), ChooseColor(WHITE), ChooseColor(WHITE));
 }
 
 void Garden::CreatTorch(float radius, sf::Vector2f pos, bool rigidBody, int life)
 {
-	Torch* torch = CreateEntity<Torch>(radius, sf::Color::Red);
+	Torch* torch = CreateEntity<Torch>(radius, ChooseColor(RED));
 	torch->SetPosition(pos.x, pos.y);
 	torch->SetRigidBody(rigidBody);
 	torch->SetLife(life * 50);
 	torch->Init(1, 0.f, 0.75f, 0.25f, 0.12f, 0.f, SHOOTINGUSE, StateManager::State::Full);
-	torch->SetAllColor(sf::Color::Red, sf::Color::Red, sf::Color::White, sf::Color::Yellow, sf::Color::Cyan, sf::Color::White, sf::Color::White);
+	torch->SetAllColor(ChooseColor(RED), ChooseColor(RED), ChooseColor(WHITE), ChooseColor(YELLOW), ChooseColor(CYAN), ChooseColor(WHITE), ChooseColor(WHITE));
 }
 
 void Garden::CreatSunFlower(float radius, sf::Vector2f pos, bool rigidBody, int life)
 {
-	SunFlower* sunFlower = CreateEntity<SunFlower>(radius, sf::Color::Yellow);
+	SunFlower* sunFlower = CreateEntity<SunFlower>(radius, ChooseColor(YELLOW));
 	sunFlower->SetPosition(pos.x, pos.y);
 	sunFlower->SetRigidBody(rigidBody);
 	sunFlower->SetLife(life * 50);
 	sunFlower->Init(2, 0.f, 5.f, 1.f, 2.f, 0.f, SHOOTINGUSE, StateManager::State::Empty);
-	sunFlower->SetAllColor(sf::Color::Yellow, sf::Color::Yellow, sf::Color::Red, sf::Color::White, sf::Color::Cyan, sf::Color::White, sf::Color::White);
+	sunFlower->SetAllColor(ChooseColor(YELLOW), ChooseColor(YELLOW), ChooseColor(RED), ChooseColor(WHITE), ChooseColor(CYAN), ChooseColor(WHITE), ChooseColor(WHITE));
 }
 
 void Garden::CreatMower(float radius, sf::Vector2f pos, bool rigidBody)
 {
-	Mower* mower = CreateEntity<Mower>(radius, sf::Color::Magenta);
+	Mower* mower = CreateEntity<Mower>(radius, ChooseColor(MAGENTA));
 	mower->SetPosition(pos.x, pos.y);
 	mower->SetRigidBody(rigidBody);
 }
 
 void Garden::CreatSaw(float radius, sf::Vector2f pos, bool rigidBody, int life)
 {
-	Saw* saw = CreateEntity<Saw>(radius, sf::Color::White);
+	Saw* saw = CreateEntity<Saw>(radius, ChooseColor(WHITE));
 	saw->SetPosition(pos.x, pos.y);
 	saw->SetRigidBody(rigidBody);
 	saw->SetLife(life * 50);
@@ -1675,42 +1675,42 @@ void Garden::CreatSaw(float radius, sf::Vector2f pos, bool rigidBody, int life)
 
 void Garden::CreatCristalLight(float radius, sf::Vector2f pos, bool rigidBody, int life)
 {
-	CristalLight* cristalLight = CreateEntity<CristalLight>(radius, sf::Color::White);
+	CristalLight* cristalLight = CreateEntity<CristalLight>(radius, ChooseColor(YELLOW));
 	cristalLight->SetPosition(pos.x, pos.y);
 	cristalLight->SetRigidBody(rigidBody);
 	cristalLight->SetLife(life * 50);
 	cristalLight->Init(1, 0.f, 1.f, 1.f, 1.f, 0.f, SHOOTINGUSE, StateManager::State::Full);
-	cristalLight->SetAllColor(sf::Color::Yellow, sf::Color::Yellow, sf::Color::Red, sf::Color::Yellow, sf::Color::Cyan, sf::Color::White, sf::Color::White);
+	cristalLight->SetAllColor(ChooseColor(YELLOW), ChooseColor(YELLOW), ChooseColor(RED), ChooseColor(YELLOW), ChooseColor(CYAN), ChooseColor(WHITE), ChooseColor(WHITE));
 }
 
 void Garden::CreatAimant(float radius, sf::Vector2f pos, bool rigidBody, int life)
 {
-	Aimant* aimant = CreateEntity<Aimant>(radius, sf::Color::White);
+	Aimant* aimant = CreateEntity<Aimant>(radius, ChooseColor(GREY));
 	aimant->SetPosition(pos.x, pos.y);
 	aimant->SetRigidBody(rigidBody);
 	aimant->SetLife(life * 50);
-	aimant->Init(1, 0.f, 0.5f, 1.f, 1.f, 0.f, SHOOTINGUSE, StateManager::State::Full);
-	aimant->SetAllColor(sf::Color::Yellow, sf::Color::Yellow, sf::Color::Red, sf::Color::Yellow, sf::Color::Cyan, sf::Color::White, sf::Color::White);
+	aimant->Init(10, 0.f, 0.5f, 0.5f, 0.5f, 0.f, SHOOTINGUSE, StateManager::State::Full);
+	aimant->SetAllColor(ChooseColor(GREY), ChooseColor(GREY), ChooseColor(RED), ChooseColor(YELLOW), ChooseColor(CYAN), ChooseColor(WHITE), ChooseColor(WHITE));
 }
 
 void Garden::CreatMushroom(float radius, sf::Vector2f pos, bool rigidBody, int life)
 {
-	Mushroom* mushroom = CreateEntity<Mushroom>(radius, sf::Color::White);
+	Mushroom* mushroom = CreateEntity<Mushroom>(radius, ChooseColor(GREY));
 	mushroom->SetPosition(pos.x, pos.y);
 	mushroom->SetRigidBody(rigidBody);
 	mushroom->SetLife(life * 5);
 	mushroom->Init(1, 0.f, 0.5f, 1.f, 1.f, 0.f, SHOOTINGUSE, StateManager::State::Full);
-	mushroom->SetAllColor(sf::Color::Yellow, sf::Color::Yellow, sf::Color::Red, sf::Color::Yellow, sf::Color::Cyan, sf::Color::White, sf::Color::White);
+	mushroom->SetAllColor(ChooseColor(PURPLE), ChooseColor(YELLOW), ChooseColor(RED), ChooseColor(YELLOW), ChooseColor(CYAN), ChooseColor(WHITE), ChooseColor(WHITE));
 }
 
 void Garden::CreatMushroomSun(float radius, sf::Vector2f pos, bool rigidBody, int life)
 {
-	MushroomSun* mushroomSun = CreateEntity<MushroomSun>(radius, sf::Color::White);
+	MushroomSun* mushroomSun = CreateEntity<MushroomSun>(radius, ChooseColor(ORANGE));
 	mushroomSun->SetPosition(pos.x, pos.y);
 	mushroomSun->SetRigidBody(rigidBody);
-	mushroomSun->SetLife(life * 50);
+	mushroomSun->SetLife(life * 100);
 	mushroomSun->Init(1, 0.f, 0.5f, 1.f, 1.f, 0.f, SHOOTINGUSE, StateManager::State::Full);
-	mushroomSun->SetAllColor(sf::Color::Yellow, sf::Color::Yellow, sf::Color::Red, sf::Color::Yellow, sf::Color::Cyan, sf::Color::White, sf::Color::White);
+	mushroomSun->SetAllColor(ChooseColor(ORANGE), ChooseColor(ORANGE), ChooseColor(RED), ChooseColor(YELLOW), ChooseColor(CYAN), ChooseColor(WHITE), ChooseColor(WHITE));
 }
 
 void Garden::SetTimeCreat(float time)

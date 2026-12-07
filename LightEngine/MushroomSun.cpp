@@ -13,6 +13,7 @@ void MushroomSun::OnCollision(Entity* other)
 {
 	if (other->GetTag() <= TYPEZOMBIE)
 	{
+		GetScene<Garden>()->IncreasePlantCoin(-1);
 		LifeLessLess();
 	}
 	SetIsCollide(true);
@@ -43,8 +44,6 @@ void MushroomSun::ActionDead()
 	garden->InstanceSunDouble(sf::Vector2f(pos.x, pos.y), sf::Vector2f(pos.x + ran.x, pos.y + ran.y));
 	ran = garden->SunMoreLessWithRadius(GetRadius());
 	garden->InstanceSunDouble(sf::Vector2f(pos.x, pos.y), sf::Vector2f(pos.x + ran.x, pos.y + ran.y));
-	ran = garden->SunMoreLessWithRadius(GetRadius());
-	garden->InstanceSunDouble(sf::Vector2f(pos.x, pos.y), sf::Vector2f(pos.x + ran.x, pos.y + ran.y));
 }
 
 void MushroomSun::IaAction()
@@ -66,6 +65,7 @@ void MushroomSun::OnBoost(int tag)
 		sf::Vector2f pos = GetPosition();
 		sf::Vector2f ran = garden->SunMoreLessWithRadius(GetRadius());
 		garden->InstanceSun(sf::Vector2f(pos.x, pos.y), sf::Vector2f(pos.x + ran.x, pos.y + ran.y));
+		GetScene<Garden>()->IncreasePlantCoin(-1);
 		break;
 	}
 	case TAGACTION2:
@@ -74,6 +74,7 @@ void MushroomSun::OnBoost(int tag)
 		sf::Vector2f pos = GetPosition();
 		sf::Vector2f ran = garden->SunMoreLessWithRadius(GetRadius());
 		garden->InstanceSunDouble(sf::Vector2f(pos.x, pos.y), sf::Vector2f(pos.x + ran.x, pos.y + ran.y));
+		GetScene<Garden>()->IncreasePlantCoin(-10);
 		AmmoLessLess();
 		break;
 	}

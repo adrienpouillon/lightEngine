@@ -34,28 +34,52 @@ sf::Color Scene::ChooseColor(int index)
 	switch (index)
 	{
 	case WHITE:
-		return sf::Color::White;
+		return sf::Color(255, 255, 255);
 		break;
 	case YELLOW:
-		return sf::Color::Yellow;
+		return sf::Color(255, 255, 0);
+		break;
+	case ORANGE:
+		return sf::Color(255, 192, 0);
 		break;
 	case RED:
-		return sf::Color::Red;
+		return sf::Color(255, 0, 0);
+		break;
+	case DARK_RED:
+		return sf::Color(160, 0, 0);
 		break;
 	case GREEN:
-		return sf::Color::Green;
+		return sf::Color(0, 255, 0);
+		break;
+	case DARK_GREEN:
+		return sf::Color(0, 128, 0);
 		break;
 	case CYAN:
-		return sf::Color::Cyan;
+		return sf::Color(0, 255, 255);
 		break;
 	case BLUE:
-		return sf::Color::Blue;
+		return sf::Color(0, 0, 255);
 		break;
 	case MAGENTA:
-		return sf::Color::Magenta;
+		return sf::Color(255, 0, 255);
+		break;
+	case PURPLE:
+		return sf::Color(192, 0, 255);
+		break;
+	case PINK:
+		return sf::Color(255, 128, 255);
+		break;
+	case BRUN:
+		return sf::Color(128, 64, 0);
+		break;
+	case GREY:
+		return sf::Color(160, 160, 160);
+		break;
+	case DARK_GREY:
+		return sf::Color(96, 96, 96);
 		break;
 	case BLACK:
-		return sf::Color::Black;
+		return sf::Color(0, 0, 0);
 		break;
 	}
 	return sf::Color::White;

@@ -7,12 +7,20 @@ class GameManager;
 
 #define WHITE 0
 #define YELLOW WHITE + 1
-#define RED YELLOW + 1
-#define GREEN RED + 1
-#define CYAN GREEN + 1
+#define ORANGE YELLOW + 1
+#define RED ORANGE + 1
+#define DARK_RED RED + 1
+#define GREEN DARK_RED + 1
+#define DARK_GREEN GREEN + 1
+#define CYAN DARK_GREEN + 1
 #define BLUE CYAN + 1
 #define MAGENTA BLUE + 1
-#define BLACK MAGENTA + 1 // 7
+#define PURPLE MAGENTA + 1
+#define PINK PURPLE + 1
+#define BRUN PINK + 1
+#define GREY BRUN + 1
+#define DARK_GREY GREY + 1
+#define BLACK DARK_GREY + 1 // 15
 
 
 class Scene

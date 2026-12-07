@@ -1,6 +1,7 @@
 #include <SFML/System/Vector2.hpp>
 #include "Utils.h"
 #include <cmath>
+#include <iostream>
 
 #include "Shot.h"
 #include "Sun.h"
