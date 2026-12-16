@@ -63,6 +63,7 @@
 #define COSTPLANTAIMANT (150 - 1)
 #define COSTPLANTMUSHROOM (50 - 1)
 #define COSTPLANTMUSHROOMSUN (75 - 1)
+#define COSTPLANTTRIPLEPEAT (500 - 1)
 
 #define COSTPLANTMINI 100
 
@@ -165,6 +166,7 @@ public:
 	bool CreatNewAimant(float radius, bool rigidBody, int life, int line);
 	bool CreatNewMushroom(float radius, bool rigidBody, int life, int line);
 	bool CreatNewMushroomSun(float radius, bool rigidBody, int life, int line);
+	bool CreatNewTriplePeat(float radius, bool rigidBody, int life, int line);
 
 	void IaActionPlantCreat();
 	bool IACreatPeatTorch(int nbPlant, int line);
@@ -192,6 +194,7 @@ public:
 	void CreatAimant(float radius, sf::Vector2f pos, bool rigidBody, int life);
 	void CreatMushroom(float radius, sf::Vector2f pos, bool rigidBody, int life);
 	void CreatMushroomSun(float radius, sf::Vector2f pos, bool rigidBody, int life);
+	void CreatTriplePeat(float radius, sf::Vector2f pos, bool rigidBody, int life);
 
 	void SetTimeCreat(float time);
 

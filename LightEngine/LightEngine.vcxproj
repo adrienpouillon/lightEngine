@@ -44,6 +44,7 @@
     <ClCompile Include="Sun.cpp" />
     <ClCompile Include="SunFlower.cpp" />
     <ClCompile Include="Torch.cpp" />
+    <ClCompile Include="TriplePeat.cpp" />
     <ClCompile Include="Utils.cpp" />
     <ClCompile Include="Zombie.cpp" />
     <ClCompile Include="ZombieRa.cpp" />
@@ -74,6 +75,7 @@
     <ClInclude Include="Sun.h" />
     <ClInclude Include="SunFlower.h" />
     <ClInclude Include="Torch.h" />
+    <ClInclude Include="TriplePeat.h" />
     <ClInclude Include="Utils.h" />
     <ClInclude Include="Zombie.h" />
     <ClInclude Include="ZombieRa.h" />

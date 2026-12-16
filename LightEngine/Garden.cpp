@@ -16,6 +16,7 @@
 #include "Aimant.h"
 #include "Mushroom.h"
 #include "MushroomSun.h"
+#include "TriplePeat.h"
 
 #include "Debug.h"
 
@@ -539,14 +540,14 @@ void Garden::OnEventKeyboard(const sf::Event& event)
 			break;
 		case 3:
 			//Plant creat + cost
-			//if (CreatNew(ENTITYRADIUS, false, LIFEPLANT, line))
-			//{
-			//	IncreasePlantCoin(-(COSTPLANT + 1));
-			//}
+			if (CreatNewTriplePeat(ENTITYRADIUS, false, LIFEPLANT, line))
+			{
+				IncreasePlantCoin(-(COSTPLANTTRIPLEPEAT + 1));
+			}
 			break;
 		case 4:
 			//Plant creat
-			//CreatNew(ENTITYRADIUS, false, LIFEPLANT, line);
+			CreatNewTriplePeat(ENTITYRADIUS, false, LIFEPLANT, line);
 			break;
 		}
 	}
@@ -1000,6 +1001,21 @@ bool Garden::CreatNewMushroomSun(float radius, bool rigidBody, int life, int lin
 		}
 	}
 	std::cout << "MushroomSun not create" << std::endl;
+	return false;
+}
+
+bool Garden::CreatNewTriplePeat(float radius, bool rigidBody, int life, int line)
+{
+	sf::Vector2i sizeWindow = GameManager::Get()->GetWindowSize();
+	for (int i = STARTAREACREATPLANT; i < ENDAREACREATSAW; i += BETEWEENPLANT)
+	{
+		if (EUtils::IsZoneEmptyEntity<Plant>(sf::Vector2f((float)i, (float)line), 100.f))
+		{
+			CreatTriplePeat(radius, sf::Vector2f((float)i, (float)line), rigidBody, life);
+			return true;
+		}
+	}
+	std::cout << "TriplePeat not create" << std::endl;
 	return false;
 }
 
@@ -1711,6 +1727,16 @@ void Garden::CreatMushroomSun(float radius, sf::Vector2f pos, bool rigidBody, in
 	mushroomSun->SetLife(life * 100);
 	mushroomSun->Init(1, 0.f, 0.5f, 1.f, 1.f, 0.f, SHOOTINGUSE, StateManager::State::Full);
 	mushroomSun->SetAllColor(ChooseColor(ORANGE), ChooseColor(ORANGE), ChooseColor(RED), ChooseColor(YELLOW), ChooseColor(CYAN), ChooseColor(WHITE), ChooseColor(WHITE));
+}
+
+void Garden::CreatTriplePeat(float radius, sf::Vector2f pos, bool rigidBody, int life)
+{
+	TriplePeat* triplePeat = CreateEntity<TriplePeat>(radius, ChooseColor(ORANGE));
+	triplePeat->SetPosition(pos.x, pos.y);
+	triplePeat->SetRigidBody(rigidBody);
+	triplePeat->SetLife(life * 100);
+	triplePeat->Init(1, 0.f, 0.5f, 1.f, 1.f, 0.f, SHOOTINGUSE, StateManager::State::Full);
+	triplePeat->SetAllColor(ChooseColor(DARK_GREEN), ChooseColor(YELLOW), ChooseColor(RED), ChooseColor(YELLOW), ChooseColor(CYAN), ChooseColor(WHITE), ChooseColor(WHITE));
 }
 
 void Garden::SetTimeCreat(float time)
